@@ -1,12 +1,4 @@
 // 下载链接
-// 修复说明（2026-11-29）：
-//   本文件按真站 https://www.mj98.app/js/fun.js 还原（抓取件 sha256 前16位 96FD7EFD836340DC）。
-//   与问题站原版（bs.shun9988.com + webSideType=41）的取址差异：
-//     1) 接口域名：bs.shun9988.com / line.shun8899.com -> dw.mj98.app / dw.mj98.vip
-//     2) 探活路径：/svg/loading-spin.svg -> /static/favicon.ico
-//     3) webSideType：41 -> 1
-//     4) 新增安卓“报毒时下载”通道（由 iosTfSignRandStr 字段承载 mj_safe.apk 列表）与列表打乱
-//   兜底数据已更新为当前线上仍可下载的版本（2.0.3_2 安卓 / 2.0.3_3 苹果）
 var config = {
 	android: "",
 	ios: "",
@@ -33,8 +25,8 @@ $(document).ready(function() {
 		document.getElementById("iosTf").style.display = 'none';
 	}
 	var urls = [
-		"https://dw.mj98.app",
-		"https://dw.mj98.vip",
+		"https://dw.mj688.app",
+		// "https://dw.mj98.vip",
 	];
 	var prodUrl = "";
 	var errorCount = 0;
@@ -83,15 +75,15 @@ initDownUrl()
 function initDownUrl(res=null) {
 	if(!res){
 		res = {
-			"code": "1",
+			"code": "0",
 			"msg": null,
 			"data": {
-			  "id": "1",
-			  "appPlatformId": "1",
+			  "id": 35,
+			  "appPlatformId": 96,
 			  "appPlatformName": null,
-			  "androidLink": "https://apd.glvroc.com/download/mj_v2.0.3_2.apk|https://ape.glvroc.com/download/mj_v2.0.3_2.apk|https://ape.runtietz.com/download/mj_v2.0.3_2.apk|https://appdl.twwin.tw:9098/download/mj_v2.0.3_2.apk",
-			  "iosSign": "#|itms-services://?action=download-manifest&url=https://apd.glvroc.com/download/ipa/mj_2.0.3_3c.plist|itms-services://?action=download-manifest&url=https://ape.glvroc.com/download/ipa/mj_2.0.3_3b.plist|itms-services://?action=download-manifest&url=https://ape.runtietz.com/download/ipa/mj_2.0.3_3d.plist|itms-services://?action=download-manifest&url=https://appdl.twwin.tw:9098/download/ipa/mj_2.0.3_3a.plist",
-			  "iosTfSignRandStr": "https://ape.runtietz.com/download/mj_safe.apk|https://ape.glvroc.com/download/mj_safe.apk|https://apd.glvroc.com/download/mj_safe.apk",
+			  "androidLink": "https://apd.glvroc.com/download/mj_v1.9.8.apk|https://ape.glvroc.com/download/mj_v1.9.8.apk|https://ape.runtietz.com/download/mj_v1.9.8.apk|https://appdl.twwin.tw:9098/download/mj_v1.9.8.apk",
+			  "iosSign": "#|itms-services://?action=download-manifest&url=https://apd.glvroc.com/download/ipa/mj_1.9.8_1c.plist|itms-services://?action=download-manifest&url=https://ape.glvroc.com/download/ipa/mj_1.9.8_1b.plist|itms-services://?action=download-manifest&url=https://ape.runtietz.com/download/ipa/mj_1.9.8_1d.plist|itms-services://?action=download-manifest&url=https://appdl.twwin.tw:9098/download/ipa/mj_1.9.8_1a.plist",
+			  "iosTfSignRandStr": "#",
 			  "iosTfSign": "#"
 			}
 		}
@@ -174,6 +166,20 @@ function initDownUrl(res=null) {
 				document.getElementById('ios-qiyesign').innerHTML = str;
 				document.getElementById("ios-qiyesign").style.display = 'block';
 			}
+			// if (config.ios.split("|")[1] && config.ios.split(
+			// 		"|")[1] !== '#') {
+			// 	document.getElementById("ios-qiyesign").style
+			// 		.display = 'flex';
+			// 	$("#ios-qiyesign").attr('href', (config.ios
+			// 		.split("|")[1] || ''));
+			// }
+			// if (config.ios.split("|")[2] && config.ios.split(
+			// 		"|")[2] !== '#') {
+			// 	document.getElementById("ios-qiyesign2").style
+			// 		.display = 'flex';
+			// 	$("#ios-qiyesign2").attr('href', (config.ios
+			// 		.split("|")[2] || ''));
+			// }
 		}
 		if (config.tf_post && config.tf_post !== '#') {
 			document.getElementById("ios-tf").style.display =
